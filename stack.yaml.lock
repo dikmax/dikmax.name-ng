@@ -6,7 +6,7 @@
 packages: []
 snapshots:
 - completed:
-    sha256: 79c3809fdda17296b07f7828977d207be66bac2ba7c81aea447e35aa6c804e8d
-    size: 732462
-    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/24/62.yaml
-  original: lts-24.62
+    sha256: d90478ae1e8ef7e9ba968834ebe4ecfb8f27f5b9c259b8b01f802b0c0dc999a7
+    size: 731889
+    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/24/66.yaml
+  original: lts-24.66
