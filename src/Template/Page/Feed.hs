@@ -23,7 +23,7 @@ feedPage now posts = atomHeader_ $
         lastBuildDate_ $ toHtml (formatTime defaultTimeLocale rfc822DateFormat now)
         maybe mempty
             (pubDate_ . toHtml . formatTime defaultTimeLocale rfc822DateFormat) $
-            head posts ^. fileMeta ^?! postDate
+            listToMaybe posts >>= (^? fileMeta . postDate . _Just)
         ttl_ "180"
         atomLink_ [href_ "https://dikmax.name/feed.rss", rel_ "self", type_ "application/rss+xml"] mempty
 

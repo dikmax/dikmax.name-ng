@@ -21,9 +21,9 @@ extractTeaser (Pandoc m blocks) =
         getTeaser :: Block -> Maybe String
         getTeaser (RawBlock "html" str) =
             case T.unpack str =~ pat :: (String, String, String, [String]) of
-                (_, _, _, [""]) -> Just ""
-                (_, _, _, [v]) -> Just $ tail v
-                _              -> Nothing
+                (_, _, _, [""])    -> Just ""
+                (_, _, _, [_ : v]) -> Just v
+                _                  -> Nothing
             where
                 pat :: String
                 pat = "^\\s*<!--more( .*)?-->\\s*$"

@@ -40,29 +40,29 @@ readerOptions = def
 main :: IO ()
 main = do
     args <- getArgs
-    if not (null args) && head args == "server"
-    then runServer
-    else shakeArgs options $ do
-        usingConfigFile "build.cfg"
-        want ["build"]
-        clean
-        deploy
+    case args of
+        "server" : _ -> runServer
+        _ -> shakeArgs options $ do
+            usingConfigFile "build.cfg"
+            want ["build"]
+            clean
+            deploy
 
-        prerequisites
-        build
-        mapData
-        styles
-        scripts
-        imagesRules
-        mediaRules
-        blog
-        fonts
-        favicons
-        demos
-        robotsTxt
+            prerequisites
+            build
+            mapData
+            styles
+            scripts
+            imagesRules
+            mediaRules
+            blog
+            fonts
+            favicons
+            demos
+            robotsTxt
 
-        npmPackages
-        compress
+            npmPackages
+            compress
 
 
 build :: Rules ()

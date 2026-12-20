@@ -7,6 +7,7 @@ import           Control.Lens
 import qualified Data.Map.Lazy            as M
 import qualified Data.Text                as T
 import           Data.Time
+import           Data.Time.Format.ISO8601
 import           Lib
 import           Lucid
 import           Lucid.AMP
@@ -35,7 +36,7 @@ postPage isAmp layout cd post previousPost nextPost = layout $ do
             div_ [class_ "header__title"] $ toHtml title
             maybe mempty (\time ->
                 div_ [data_ "post-date" $
-                        T.pack (formatTime timeLocale (iso8601DateFormat (Just "%H:%M:%S%z")) time)
+                        T.pack (formatShow iso8601Format time)
                     , class_ "header__date"] $ toHtml $
                         formatTime timeLocale "%A, %-e %B %Y" time) $ post ^. fileMeta ^?! postDate
 

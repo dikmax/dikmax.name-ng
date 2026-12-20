@@ -19,15 +19,18 @@ archivePage layout files = layout $ do
     navigation False
     main_ [class_ "main main_no-hero"] $
         div_ [class_ "main__centered archive__list"] $
-            forM_ sectionsKeys $ \month -> do
-                div_ [class_ "archive__subheader"] $
-                    toHtml $ monthText $ head (sections M.! month)
+            forM_ sectionsKeys $ \month ->
+                case M.lookup month sections of
+                    Just monthFiles@(firstFile : _) -> do
+                        div_ [class_ "archive__subheader"] $
+                            toHtml $ monthText firstFile
 
-                forM_ (sections M.! month) $ \f ->
-                    a_ [class_ "archive__item", href_ $ postIdToUrl $ f ^. fileMeta ^?! postId] $ do
-                        findIcon f
-                        div_ [class_ "archive__item-text"] $
-                            toHtml $ f ^. fileMeta ^. postTitle
+                        forM_ monthFiles $ \f ->
+                            a_ [class_ "archive__item", href_ $ postIdToUrl $ f ^. fileMeta ^?! postId] $ do
+                                findIcon f
+                                div_ [class_ "archive__item-text"] $
+                                    toHtml $ f ^. fileMeta ^. postTitle
+                    _ -> mempty
     where
         sectionsKeys = sortBy (flip compare) $ M.keys sections
         sections = archiveMonths files

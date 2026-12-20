@@ -28,20 +28,17 @@ mapListPage layout countries = layout $ do
                     div_ [id_ $ "country-" ++ code, class_ "map__subheader-text"] $
                         toHtml (country ^. countryName)
 
-                forM_ (sortCities $ country ^. countryCities) $ \city -> do
-                    let links = visitLinks (city ^. cityVisits)
-                    if null links
-                    then
-                        span_ [class_ "map__item map__item_empty"] $
-                            span_ [class_ "map__item-text"] $
-                                toHtml (city ^. cityName)
-                    else
-                        if length links == 1
-                        then
-                            a_ [class_ "map__item", href_ $ head links] $
+                forM_ (sortCities $ country ^. countryCities) $ \city ->
+                    case visitLinks (city ^. cityVisits) of
+                        [] ->
+                            span_ [class_ "map__item map__item_empty"] $
                                 span_ [class_ "map__item-text"] $
                                     toHtml (city ^. cityName)
-                        else
+                        [link] ->
+                            a_ [class_ "map__item", href_ link] $
+                                span_ [class_ "map__item-text"] $
+                                    toHtml (city ^. cityName)
+                        links ->
                             forM_ (withIndexes links) $ \(i, link) ->
                                 a_ [class_ "map__item", href_ link] $
                                     span_ [class_ "map__item-text"] $
